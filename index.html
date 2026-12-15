@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f7c928">
+<meta name="description" content="Calculadora orientativa de ingresos de efectivo a Mercado Pago.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<title>Simulador de cobros MP</title>
+<style>
+:root{--yellow:#f7c928;--blue:#173f75;--blue2:#245b9b;--ink:#182338;--muted:#68758a;--bg:#f3f5f9;--line:#e7ebf1;--green:#087a50;--white:#fff}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(circle at 85% 0%,#fff2b7 0,transparent 30%),var(--bg);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);padding:22px 16px calc(28px + env(safe-area-inset-bottom))}
+main{max-width:470px;margin:auto}
+.top{display:flex;align-items:center;justify-content:space-between;margin:4px 2px 20px}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{width:52px;height:52px;border-radius:18px;background:var(--yellow);display:grid;place-items:center;color:var(--blue);font-weight:950;font-size:20px;box-shadow:0 7px 18px #d7a90038}
+.brand small{display:block;color:var(--muted);font-size:10px;font-weight:800;letter-spacing:1.45px;margin-bottom:3px}
+.brand strong{font-size:17px;color:var(--blue);letter-spacing:-.3px}
+.pill{font-size:10px;font-weight:800;color:var(--blue);background:#fff;border:1px solid #e8dfbd;border-radius:30px;padding:7px 10px}
+.hero{background:linear-gradient(135deg,var(--blue),#24558c);color:#fff;border-radius:25px;padding:22px 21px;margin-bottom:16px;position:relative;overflow:hidden;box-shadow:0 12px 28px #173f7526}
+.hero:after{content:"$";position:absolute;right:15px;top:-26px;font-size:140px;font-weight:900;color:#ffffff0d;line-height:1}
+.hero .eyebrow{font-size:10px;letter-spacing:1.5px;font-weight:800;color:#f9dc75}
+.hero h1{font-size:25px;line-height:1.12;letter-spacing:-.7px;margin:8px 0}
+.hero p{font-size:13px;line-height:1.45;color:#e1eaf5;margin:0;max-width:285px}
+.card{background:var(--white);border:1px solid #edf0f5;border-radius:23px;padding:20px;box-shadow:0 7px 24px #1a2d4a0b;margin-bottom:14px}
+label{display:block;font-size:13px;font-weight:800;margin-bottom:10px}
+.field{display:flex;align-items:center;border:1.5px solid #dce3ed;border-radius:16px;padding:0 15px;background:#fbfcfe;transition:.15s}
+.field:focus-within{border-color:var(--blue2);box-shadow:0 0 0 3px #245b9b15}
+.currency{font-size:23px;font-weight:800;color:var(--blue)}
+input{width:100%;min-width:0;border:0;outline:0;background:transparent;padding:16px 9px;font-size:28px;font-weight:850;letter-spacing:-.6px;color:var(--ink)}
+input::-webkit-inner-spin-button{appearance:none}
+.hint{font-size:11px;color:var(--muted);margin:9px 1px 0}
+.section-title{display:flex;align-items:center;justify-content:space-between;margin:4px 1px 12px}
+.section-title strong{font-size:14px}
+.section-title span{font-size:10px;color:var(--muted);background:#f2f5fa;border-radius:20px;padding:5px 8px}
+.result{border:1px solid var(--line);border-radius:17px;padding:15px;margin:10px 0;background:#fff}
+.result.primary{background:#f1faf6;border-color:#d9eee4}
+.result .label{font-size:11px;line-height:1.35;color:var(--muted);font-weight:650;margin-bottom:7px}
+.amount{font-size:29px;letter-spacing:-.9px;font-weight:900;color:var(--green);font-variant-numeric:tabular-nums}
+.fee{font-size:11px;color:#68758a;margin-top:5px}
+.fee b{color:#36445a}
+.notice{display:flex;gap:9px;background:#fff8df;border:1px solid #f5e7b0;border-radius:14px;padding:12px;margin-top:13px;color:#66531b;font-size:11px;line-height:1.45}
+.notice .i{font-size:16px}
+.actions{display:flex;gap:10px;margin-top:16px}
+button{border:0;border-radius:14px;padding:14px 16px;font-size:13px;font-weight:800;cursor:pointer}
+.reset{background:#eef2f7;color:var(--blue);flex:1}
+.install{background:var(--yellow);color:var(--blue);flex:1;display:none}
+.footer{text-align:center;color:#8a94a5;font-size:10px;line-height:1.5;padding:8px 18px}
+@media(max-width:360px){.pill{display:none}.hero h1{font-size:22px}.amount{font-size:25px}}
+</style>
+</head>
+<body>
+<main>
+  <div class="top">
+    <div class="brand"><div class="logo">MP</div><div><small>HERRAMIENTA DE MOSTRADOR</small><strong>Simulador de cobros</strong></div></div>
+    <div class="pill">LOCULARA</div>
+  </div>
+  <section class="hero">
+    <div class="eyebrow">INGRESO DE EFECTIVO</div>
+    <h1>¿Cuánto recibe<br>el cliente?</h1>
+    <p>Ingresá el efectivo que entrega y calculá los posibles importes acreditados en Mercado Pago.</p>
+  </section>
+  <section class="card">
+    <label for="amount">Efectivo que entrega el cliente</label>
+    <div class="field"><span class="currency">$</span><input id="amount" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0" value="100000" aria-label="Importe en pesos"></div>
+    <div class="hint">Escribí el importe sin puntos ni signos.</div>
+  </section>
+  <section class="card">
+    <div class="section-title"><strong>Posibles importes acreditados</strong><span>COMISIÓN MP</span></div>
+    <div class="result primary">
+      <div class="label">Si todavía tiene disponible el límite mensual de $100.000</div>
+      <div class="amount" id="lowNet">$98.500,00</div>
+      <div class="fee">Descuento estimado: <b id="lowFee">$1.500,00</b></div>
+    </div>
+    <div class="result">
+      <div class="label">Si ya superó el límite mensual</div>
+      <div class="amount" id="highNet">$97.000,00</div>
+      <div class="fee">Descuento estimado: <b id="highFee">$3.000,00</b></div>
+    </div>
+    <div class="notice"><span class="i">ⓘ</span><span>Como el cliente generalmente no sabe cuánto ingresó durante el mes, mostramos ambos escenarios. El importe exacto depende de su acumulado mensual.</span></div>
+    <div class="actions"><button class="reset" id="clear">Limpiar importe</button><button class="install" id="install">Instalar app</button></div>
+  </section>
+  <div class="footer">Calculadora orientativa. Las comisiones pueden cambiar; verificá siempre las condiciones vigentes de Mercado Pago.</div>
+</main>
+<script>
+const amount=document.getElementById('amount');
+const money=n=>n.toLocaleString('es-AR',{style:'currency',currency:'ARS',minimumFractionDigits:2,maximumFractionDigits:2});
+function update(){
+ const n=Math.max(0,Number(amount.value)||0);
+ const lowFee=Math.min(n,100000)*.015+Math.max(0,n-100000)*.03;
+ const highFee=n*.03;
+ document.getElementById('lowNet').textContent=money(n-lowFee);
+ document.getElementById('lowFee').textContent=money(lowFee);
+ document.getElementById('highNet').textContent=money(n-highFee);
+ document.getElementById('highFee').textContent=money(highFee);
+}
+amount.addEventListener('input',update);
+document.getElementById('clear').addEventListener('click',()=>{amount.value='';update();amount.focus()});
+let deferredPrompt;
+const installBtn=document.getElementById('install');
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;installBtn.style.display='block'});
+installBtn.addEventListener('click',async()=>{if(!deferredPrompt)return;deferredPrompt.prompt();await deferredPrompt.userChoice;deferredPrompt=null;installBtn.style.display='none'});
+if('serviceWorker' in navigator && location.protocol.startsWith('http')){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}))}
+update();
+</script>
+</body></html>
